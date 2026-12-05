@@ -396,7 +396,7 @@ function applyPredictionScenario(): boolean {
   if (!choice) {
     predictionResult.hidden = false;
     predictionResult.dataset.result = 'warning';
-    predictionResult.innerHTML = '<strong>예측을 먼저 골라 주세요.</strong><span>예상을 정해 두고 결과와 비교해야 무엇이 달랐는지 알 수 있어요.</span>';
+    predictionResult.innerHTML = '<strong>결과가 어떻게 달라질지 먼저 골라 주세요.</strong><span>실행한 뒤 내 예상과 그래프를 비교해 보세요.</span>';
     return false;
   }
   const scenario = currentScenario();
