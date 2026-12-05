@@ -158,7 +158,7 @@ export function drawTimeChart(svg: SVGSVGElement, options: ChartOptions): void {
   const title = svgElement('title');
   title.textContent = '시간에 따른 피식자와 포식자 개체수';
   const desc = svgElement('desc');
-  desc.textContent = '피식자는 원, 포식자는 마름모와 선으로 표시되며 피식자 정점 뒤 포식자 정점이 나타나요.';
+  desc.textContent = '피식자는 원, 포식자는 마름모와 선으로 표시되며 피식자 정점 뒤 포식자 정점이 나타납니다.';
   svg.append(title, desc);
 
   const plot = geometry(svg);
@@ -231,7 +231,7 @@ export function drawPhaseChart(svg: SVGSVGElement, options: ChartOptions): void 
   const title = svgElement('title');
   title.textContent = '피식자-포식자 위상 그래프';
   const desc = svgElement('desc');
-  desc.textContent = '가로축은 피식자, 세로축은 포식자 개체수이며 시간에 따른 궤적을 나타내요.';
+  desc.textContent = '가로축은 피식자, 세로축은 포식자 개체수이며 시간에 따른 궤적을 나타냅니다.';
   svg.append(title, desc);
 
   const plot = geometry(svg);

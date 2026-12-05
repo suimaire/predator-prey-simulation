@@ -57,7 +57,7 @@ const predictionScenarios: PredictionScenario[] = [
     ],
     correct: 'increase',
     apply: (base) => ({ ...base, alpha: clampParameter('alpha', base.alpha * 1.25) }),
-    explain: (base, changed) => `포식자 공존 평형 P*가 ${(base.alpha / base.beta).toFixed(1)}에서 ${(changed.alpha / changed.beta).toFixed(1)}로 변해요.`,
+    explain: (base, changed) => `포식자 공존 평형 P*가 ${(base.alpha / base.beta).toFixed(1)}에서 ${(changed.alpha / changed.beta).toFixed(1)}로 변합니다.`,
   },
   {
     id: 'gamma-up',
@@ -70,7 +70,7 @@ const predictionScenarios: PredictionScenario[] = [
     ],
     correct: 'increase',
     apply: (base) => ({ ...base, gamma: clampParameter('gamma', base.gamma * 1.25) }),
-    explain: (base, changed) => `피식자 공존 평형 N*가 ${(base.gamma / base.delta).toFixed(1)}에서 ${(changed.gamma / changed.delta).toFixed(1)}로 변해요.`,
+    explain: (base, changed) => `피식자 공존 평형 N*가 ${(base.gamma / base.delta).toFixed(1)}에서 ${(changed.gamma / changed.delta).toFixed(1)}로 변합니다.`,
   },
   {
     id: 'double-prey',
@@ -83,7 +83,7 @@ const predictionScenarios: PredictionScenario[] = [
     ],
     correct: 'new-orbit',
     apply: (base) => ({ ...base, preyInitial: clampParameter('preyInitial', base.preyInitial * 2) }),
-    explain: (base, changed) => `N₀가 ${base.preyInitial.toFixed(0)}에서 ${changed.preyInitial.toFixed(0)}로 바뀌어, 같은 평형점 주위의 다른 궤적에서 진동해요. 기본 모형에는 원래 궤도로 끌어당기는 감쇠가 없어요.`,
+    explain: (base, changed) => `N₀가 ${base.preyInitial.toFixed(0)}에서 ${changed.preyInitial.toFixed(0)}로 바뀌어, 같은 평형점 주위의 다른 궤적에서 진동합니다. 기본 모형에는 원래 궤도로 끌어당기는 감쇠가 없습니다.`,
   },
 ];
 
@@ -129,15 +129,15 @@ const parameterMarkup = parameterDefinitions.map((definition) => {
 
 app.innerHTML = `
   <nav class="crumbs" aria-label="현재 위치">
-    <a href="https://suimaire.github.io/">수업 자료실</a>
+    <a href="https://suimaire.github.io/">과학 수업 포털</a>
     <span aria-hidden="true">/</span>
     <span>통합과학2 · 생태계와 개체군</span>
   </nav>
   <header class="app-header">
     <div>
       <h1>포식자-피식자 동역학 실험실</h1>
-      <p class="header-description">조건을 바꿔 보세요. 피식자와 포식자의 개체수는 얼마나 시차를 두고 변할까요?</p>
-      <p class="how-to"><b>사용 방법</b> ‘조건 설정’에서 값을 정하고 <b>실행</b>을 누르세요. 그래프에서 한 지점을 누르면 그때의 개체수를 볼 수 있어요.</p>
+      <p class="header-description">피식자가 먼저 변하고 포식자가 뒤따르는 이유를, 값을 바꿔 가며 직접 확인해 보세요.</p>
+      <p class="how-to"><b>사용 방법</b> ‘조건 설정’에서 값을 정하고 <b>실행</b>을 누른 뒤, 그래프를 눌러 그 시점의 개체수를 확인하세요.</p>
     </div>
     <div class="model-switch" role="group" aria-label="수학 모형 선택">
       <button type="button" class="model-button is-active" data-model="basic" aria-pressed="true">기본 모형</button>
@@ -160,15 +160,15 @@ app.innerHTML = `
         </div>
         <div class="formula" id="prey-equation">dN/dt = αN − βNP</div>
         <div class="formula">dP/dt = δNP − γP</div>
-        <p id="formula-note">피식자의 먹이가 제한되지 않는다고 가정해요.</p>
+        <p id="formula-note">피식자의 먹이가 제한되지 않는다고 가정합니다.</p>
       </section>
     </aside>
 
     <section class="workspace" aria-label="시뮬레이션 결과">
       <section class="simulation-toolbar" aria-label="시뮬레이션 조작">
         <div class="button-group">
-          <button type="button" class="primary-action" id="run-button" title="20년 동안의 변화를 한 번에 봐요">▶ 실행 <small>20년</small></button>
-          <button type="button" id="live-button" title="0년부터 그래프를 천천히 그려요">천천히 재생</button>
+          <button type="button" class="primary-action" id="run-button" title="20년 결과를 한 번에 계산합니다">▶ 실행 <small>20년</small></button>
+          <button type="button" id="live-button" title="0년부터 천천히 그려 봅니다">천천히 재생</button>
           <button type="button" id="pause-button" disabled>일시정지</button>
           <button type="button" id="step-button">한 단계 <small>+0.25년</small></button>
           <button type="button" id="reset-button">처음으로</button>
@@ -188,7 +188,7 @@ app.innerHTML = `
             aria-expanded="false"
             aria-controls="prediction-content"
           >
-            <span><strong>예측 모드</strong><small>먼저 결과를 예상해 보세요. 실행한 뒤 그래프와 비교해 보세요.</small></span>
+            <span><strong>예측 모드</strong><small>결과를 먼저 예상한 뒤, 실행해서 맞는지 확인합니다.</small></span>
             <i class="accordion-chevron" aria-hidden="true">⌄</i>
           </button>
           <div class="prediction-content" id="prediction-content" hidden>
@@ -198,7 +198,7 @@ app.innerHTML = `
               <legend id="prediction-question"></legend>
               <div id="prediction-options"></div>
             </fieldset>
-            <p class="prediction-instruction">예측을 고른 뒤 <strong>실행</strong>을 누르세요. 이 질문들은 기본 모형을 기준으로 하며, 지금 조건에서 변수 하나만 바꿔요.</p>
+            <p class="prediction-instruction">예측을 고른 뒤 <strong>실행</strong>을 누르세요. 이 질문들은 기본 모형을 기준으로 하며, 지금 조건에서 변수 하나만 바꿉니다.</p>
             <div id="prediction-result" class="prediction-result" role="status" aria-live="polite" hidden></div>
           </div>
         </section>
@@ -209,17 +209,17 @@ app.innerHTML = `
             <div>
               <h3>기본 Lotka-Volterra 모형의 가정</h3>
               <ul>
-                <li>피식자의 먹이는 무한하며, 포식자가 없으면 제한 없이 증가해요.</li>
-                <li>두 종은 공간 구조 없이 무작위로 만나요.</li>
-                <li>포식자에게는 이 피식자 외의 먹이가 없어요.</li>
-                <li>계절과 환경 조건이 변하지 않아요.</li>
-                <li>개체의 나이, 질병, 이동, 유전적 차이를 고려하지 않아요.</li>
+                <li>피식자의 먹이는 무한하며, 포식자가 없으면 제한 없이 증가합니다.</li>
+                <li>두 종은 공간 구조 없이 무작위로 만납니다.</li>
+                <li>포식자에게는 이 피식자 외의 먹이가 없습니다.</li>
+                <li>계절과 환경 조건이 변하지 않습니다.</li>
+                <li>개체의 나이, 질병, 이동, 유전적 차이를 고려하지 않습니다.</li>
               </ul>
             </div>
             <div>
               <h3>그래프를 해석할 때</h3>
-              <p>기본 모형의 닫힌 궤적은 안정점으로 수렴하는 결과가 아니라 초기 조건에 따라 결정되는 중립적 주기 궤적이에요. 실제 자연에서는 환경 변화와 밀도 의존성 때문에 완벽히 같은 진동이 반복되지 않을 수 있어요.</p>
-              <p><strong>확장 모형</strong>은 피식자에 환경수용력 K를 적용하여 ‘먹이가 무한하다’는 가정 일부를 완화해요.</p>
+              <p>기본 모형의 닫힌 궤적은 안정점으로 수렴하는 결과가 아니라 초기 조건에 따라 결정되는 중립적 주기 궤적입니다. 실제 자연에서는 환경 변화와 밀도 의존성 때문에 완벽히 같은 진동이 반복되지 않을 수 있습니다.</p>
+              <p><strong>확장 모형</strong>은 피식자에 환경수용력 K를 적용하여 ‘먹이가 무한하다’는 가정 일부를 완화합니다.</p>
             </div>
           </div>
         </details>
@@ -275,7 +275,7 @@ app.innerHTML = `
           <div class="ecosystem-field" id="ecosystem-field" role="img" aria-label="현재 개체수를 점으로 축약한 생태계 그림">
             <div class="habitat-line"></div>
           </div>
-          <p class="visualization-note">점은 개체수의 변화를 간단히 보여 줘요. 점 1개가 개체 1마리를 뜻하지는 않아요.</p>
+          <p class="visualization-note">점의 수는 실제 개체수와 1:1 대응하지 않는 교육용 축약 표현입니다.</p>
         </article>
 
         <article class="feedback-panel">
@@ -288,7 +288,7 @@ app.innerHTML = `
             <li><span>4</span><strong>포식자 감소</strong><small>먹이 부족과 자연 사망</small></li>
           </ol>
           <div class="equilibrium-note" id="equilibrium-note"></div>
-          <p class="model-caution">이 모형에서는 개체수가 주기적으로 변해요. 진동만으로 생태계가 항상 안정적이라고 판단할 수는 없어요.</p>
+          <p class="model-caution">이 진동은 이상화된 상호작용의 주기적 동역학입니다. 항상 안정된 항상성이라고 해석하지 않습니다.</p>
         </article>
       </section>
 
@@ -396,7 +396,7 @@ function applyPredictionScenario(): boolean {
   if (!choice) {
     predictionResult.hidden = false;
     predictionResult.dataset.result = 'warning';
-    predictionResult.innerHTML = '<strong>결과가 어떻게 달라질지 먼저 골라 주세요.</strong><span>실행한 뒤 내 예상과 그래프를 비교해 보세요.</span>';
+    predictionResult.innerHTML = '<strong>예측을 먼저 골라 주세요.</strong><span>예상을 정해 두고 결과와 비교해야 무엇이 달랐는지 알 수 있어요.</span>';
     return false;
   }
   const scenario = currentScenario();
@@ -405,7 +405,7 @@ function applyPredictionScenario(): boolean {
   const correct = choice.value === scenario.correct;
   predictionResult.hidden = false;
   predictionResult.dataset.result = correct ? 'correct' : 'review';
-  predictionResult.innerHTML = `<strong>${correct ? '예상한 대로 나왔어요.' : '예상과 다른 결과가 나왔어요. 그래프와 평형식을 다시 비교해 보세요.'}</strong><span>${scenario.explain(predictionBaseline, changed)}</span>`;
+  predictionResult.innerHTML = `<strong>${correct ? '예측이 모형의 결과와 일치합니다.' : '그래프와 평형식을 다시 비교해 보세요.'}</strong><span>${scenario.explain(predictionBaseline, changed)}</span>`;
   return true;
 }
 
@@ -492,7 +492,7 @@ function renderDynamic(skipCharts = false): void {
   });
   const lagText = summary.peakLag
     ? `기본 조건에서 확인된 정점 간 시간 지연: ${summary.peakLag.lag.toFixed(2)}년`
-    : '이 구간에는 비교할 정점이 부족해요. 조건을 바꿔 다시 실행해 보세요.';
+    : '현재 범위에서는 비교 가능한 두 정점을 찾지 못했습니다.';
   requiredElement('#equilibrium-note').innerHTML = `
     <span>공존 평형 기준</span>
     <strong>N* ${summary.equilibrium.prey.toFixed(1)} · P* ${summary.equilibrium.predator.toFixed(1)}</strong>
@@ -514,8 +514,8 @@ function updateModelUI(): void {
     ? 'dN/dt = αN − βNP'
     : 'dN/dt = αN(1 − N/K) − βNP';
   requiredElement('#formula-note').textContent = model === 'basic'
-    ? '피식자의 먹이가 제한되지 않는다고 가정해요.'
-    : '피식자의 환경수용력 K를 반영한 로지스틱 증가예요.';
+    ? '피식자의 먹이가 제한되지 않는다고 가정합니다.'
+    : '피식자의 환경수용력 K를 반영한 로지스틱 증가입니다.';
 }
 
 function liveLoop(timestamp: number): void {
@@ -535,7 +535,7 @@ function liveLoop(timestamp: number): void {
   }
 
   if (selectedTime >= DEFAULT_DURATION) {
-    pauseLive('20년 결과를 그렸어요');
+    pauseLive('20년 계산 완료');
     renderDynamic();
     return;
   }
@@ -594,7 +594,7 @@ runButton.addEventListener('click', () => {
   selectedTime = DEFAULT_DURATION;
   visibleUntil = DEFAULT_DURATION;
   timeSlider.value = String(DEFAULT_DURATION);
-  setRunStatus('20년 결과를 그렸어요', 'complete');
+  setRunStatus('20년 계산 완료', 'complete');
   renderDynamic();
 });
 
@@ -628,7 +628,7 @@ requiredElement<HTMLButtonElement>('#reset-button').addEventListener('click', ()
 });
 
 requiredElement<HTMLButtonElement>('#restore-defaults').addEventListener('click', () => {
-  pauseLive('기본값으로 돌아왔어요');
+  pauseLive('기본값 복원됨');
   parameters = { ...DEFAULT_PARAMETERS };
   predictionBaseline = { ...DEFAULT_PARAMETERS };
   model = 'basic';
