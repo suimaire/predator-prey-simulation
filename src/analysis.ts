@@ -66,16 +66,16 @@ export function describeState(
   const predatorTrend = classify(predatorChange, predatorThreshold);
 
   let activeStage = 0;
-  let explanation = '피식자의 자연 증가 효과가 포식으로 인한 감소보다 큽니다.';
+  let explanation = '피식자의 자연 증가 효과가 포식으로 인한 감소보다 커요.';
   if (predatorTrend === '증가' && preyTrend !== '감소') {
     activeStage = 1;
-    explanation = '이용할 피식자가 충분하여 포식자 개체군이 뒤따라 증가합니다.';
+    explanation = '이용할 피식자가 충분하여 포식자 개체군이 뒤따라 증가해요.';
   } else if (preyTrend === '감소') {
     activeStage = 2;
-    explanation = '포식자가 많아져 피식자에 대한 포식 압력이 커졌습니다.';
+    explanation = '포식자가 많아져 피식자에 대한 포식 압력이 커졌어요.';
   } else if (predatorTrend === '감소') {
     activeStage = 3;
-    explanation = '피식자 부족으로 포식자의 증가보다 자연 사망의 영향이 큽니다.';
+    explanation = '피식자 부족으로 포식자의 증가보다 자연 사망의 영향이 커요.';
   }
 
   return { preyTrend, predatorTrend, activeStage, explanation };
